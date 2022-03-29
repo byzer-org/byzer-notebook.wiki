@@ -10,7 +10,13 @@
 - 读取配置文件中的启动参数
 - 自动创建数据库
 - 输出不同级别的日志
+## 变更点
+- `./build` 目录下的脚本
+- `./conf` 目录下的配置文件
+
 ## 使用介绍
+
+### 目录结构
 打包后，项目目录结构如下：
 ```
 Byzer-Notebook-{version}
@@ -33,3 +39,35 @@ Byzer-Notebook-{version}
 ├── notebook-console.jar
 └── sample
 ```
+所有启动脚本都在 `./bin` 目录下。
+
+### 命令入口
+
+`notebook.sh` 脚本是命令入口，在这里产生 err 和 out 日志。
+`notebook.sh` 调用 `bootstrap.sh` 实现具体的启动逻辑。
+可以如下使用它：
+- 启动：notebook.sh start
+- 停止：notebook.sh stop
+- 重启：notebook.sh restart
+
+### 环境检查
+在 `notebook.sh` start 方法中，调用了 `check-env.sh` 进行环境检查。
+主要进行如下检查：
+- mysql 检查
+- java 检查
+- byzer engine 检查
+- 当前是否存在已有进程
+
+任何一步检测出环境问题都会有错误提示。
+
+### 创建数据库
+环境检测后，start 方法将会调用 java 脚本创建数据库，数据库名可以在配置文件中指定。
+
+## 技术要点
+参考 Apache Kylin 的启动脚本设计，通过 shell 脚本实现。
+
+## 测试要点
+- 测试是否能检测出环境问题
+- 测试是否能正确创建数据库，无法创建时给出合理的提示
+- 测试是否能正确 启动/停止/重启 应用
+- 测试是否能生成多份不同级别日志
