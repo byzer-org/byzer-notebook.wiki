@@ -1,9 +1,9 @@
-Status: DISCUSSION
-Author: admondguo
-Contributor: admondguo
-Date: 2022.03.29
-Issue: #115
-Pull Requests: N/A
+**Status**: DISCUSSION
+**Author**: __@AdmondGuo__
+**Contributor**: __@AdmondGuo__
+**Date**: 2022.03.29
+**Issue**: #115
+**Pull Requests**: N/A
 
 ## 背景
 目前 notebook 脚本不够完善，用户在使用时存在以下问题：
