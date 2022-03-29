@@ -36,12 +36,17 @@ Byzer-Notebook-{version}
 ├── VERSION
 ├── bin
 │   ├── bootstrap.sh
-│   ├── check-env.sh
-│   ├── get-properties.sh
-│   └── notebook.sh
+│   ├── check-env.sh          ## 检测环境
+│   ├── get-properties.sh     ## 获取配置参数   
+│   ├── header.sh             ## 常用配置
+│   ├── notebook.sh
+│   ├── rotate-logs.sh        ## 日志滚动
+│   └── setenv.sh             ## 设置 jvm 参数
 ├── commit_SHA1
 ├── commit_SHA1.frontend
 ├── conf
+│   ├── notebook-log4j.properties
+│   ├── notebook-tools-log4j.properties
 │   └── notebook.properties
 ├── logs
 │   ├── access_log.log
@@ -49,11 +54,14 @@ Byzer-Notebook-{version}
 │   ├── notebook.log
 │   └── notebook.out
 ├── notebook-console.jar
+├── pid
 └── sample
 ```
-所有启动脚本都在 `./bin` 目录下。
+所有 shell 脚本都在 `./bin` 目录下。
 
-### 命令入口
+### 脚本介绍
+
+**notebook.sh**
 
 `notebook.sh` 脚本是命令入口，在这里产生 err 和 out 日志。
 `notebook.sh` 调用 `bootstrap.sh` 实现具体的启动逻辑。
