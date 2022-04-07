@@ -8,7 +8,7 @@
 
 **Issue**: [#102](https://github.com/byzer-org/byzer-notebook/issues/102) [#116](https://github.com/byzer-org/byzer-notebook/issues/116) [#129](https://github.com/byzer-org/byzer-notebook/issues/129)
 
-**Pull Requests**: TODO
+**Pull Requests**: [PR #135](https://github.com/byzer-org/byzer-notebook/pull/135)
 
 # 背景
 
@@ -24,6 +24,10 @@ Byzer-lang 引擎的重启在 Byzer Notebook 用户界面是无感知的，已�
 
 外部数据源列表接口响应非常慢，因为这里发送探针查询判断数据源的可用状态。当数据源不可用时，查询耗时会很久。
 
+[#131](https://github.com/byzer-org/byzer-notebook/issues/131)
+
+目前 Byzer Notebook 支持部署 2 个引擎，但用户在设置界面调整后，会影响所有的用户，需要按涉及到的用户做引擎选择的隔离
+
 # 预期收益
 
 [#102](https://github.com/byzer-org/byzer-notebook/issues/102)
@@ -36,6 +40,9 @@ Byzer-lang 引擎的重启在 Byzer Notebook 用户界面是无感知的，已�
 
 [#129](https://github.com/byzer-org/byzer-notebook/issues/129)
 - 对应接口耗时缩减到 1s 以内
+
+[#131](https://github.com/byzer-org/byzer-notebook/issues/131)
+- 各用户在 Settings 页面可自由切换`default`, `backup`两个引擎，而不会影响到其他用户
 
 # 变更点
 1）变更模块：[Byzer Notebook](https://github.com/byzer-org/byzer-notebook)，[Byzer Notebook Vue](https://github.com/byzer-org/byzer-notebook-vue)
@@ -52,6 +59,9 @@ Byzer-lang 引擎的重启在 Byzer Notebook 用户界面是无感知的，已�
 [#129](https://github.com/byzer-org/byzer-notebook/issues/129)
 - 后端负责轮询，将数据源连接状态缓存，前端可及时获取到缓存的结果
 - 探针查询判断数据源可用状态时，设置查询超时时间，1秒或更短
+
+[#131](https://github.com/byzer-org/byzer-notebook/issues/131)
+- `system_config` 表增加 `user`，维护各用户选择的引擎
 
 # 技术设计
 **心跳检测**
