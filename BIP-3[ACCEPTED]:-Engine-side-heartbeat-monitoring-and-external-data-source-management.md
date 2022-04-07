@@ -6,7 +6,7 @@
 
 **Date**: 2022.03.31
 
-**Issue**: [#102](https://github.com/byzer-org/byzer-notebook/issues/102) [#116](https://github.com/byzer-org/byzer-notebook/issues/116) [#129](https://github.com/byzer-org/byzer-notebook/issues/129)
+**Issue**: [#102](https://github.com/byzer-org/byzer-notebook/issues/102) [#116](https://github.com/byzer-org/byzer-notebook/issues/116) [#129](https://github.com/byzer-org/byzer-notebook/issues/129) [#131](https://github.com/byzer-org/byzer-notebook/issues/131)
 
 **Pull Requests**: [PR #135](https://github.com/byzer-org/byzer-notebook/pull/135)
 
