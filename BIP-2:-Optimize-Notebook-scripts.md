@@ -36,9 +36,16 @@ Byzer-Notebook-{version}
 ├── VERSION
 ├── bin
 │   ├── bootstrap.sh
+│   ├── check-1000-java.sh
+│   ├── check-1100-mysql.sh
+│   ├── check-1200-engine.sh
+│   ├── check-1300-redis.sh
+│   ├── check-1400-ports.sh
 │   ├── check-env.sh          ## 检测环境
 │   ├── get-properties.sh     ## 获取配置参数   
 │   ├── header.sh             ## 常用配置
+│   ├── kill-process-tree.sh
+│   ├── log-rotate-cron.sh
 │   ├── notebook.sh
 │   ├── rotate-logs.sh        ## 日志滚动
 │   └── setenv.sh             ## 设置 jvm 参数
@@ -61,16 +68,22 @@ Byzer-Notebook-{version}
 
 ### 脚本介绍
 
-**notebook.sh**
+#### notebook.sh
 
-`notebook.sh` 脚本是命令入口，在这里产生 err 和 out 日志。
+命令入口，在这里产生 err 和 out 日志。
 `notebook.sh` 调用 `bootstrap.sh` 实现具体的启动逻辑。
 可以如下使用它：
 - 启动：notebook.sh start
 - 停止：notebook.sh stop
 - 重启：notebook.sh restart
 
-### 环境检查
+#### bootstrap.sh
+`bootstrap.sh` 包含实际的 start/stop 逻辑。
+- start 在启动应用前会根据配置检测环境，并开启日志归档
+- stop 停止应用并去除日志定时归档
+- restart 先 stop 后 start
+
+#### check-env.sh
 在 `notebook.sh` start 方法中，调用了 `check-env.sh` 进行环境检查。
 主要进行如下检查：
 - mysql 检查
@@ -79,9 +92,6 @@ Byzer-Notebook-{version}
 - 当前是否存在已有进程
 
 任何一步检测出环境问题都会有错误提示。
-
-### 创建数据库
-环境检测后，start 方法将会调用 java 脚本创建数据库，数据库名可以在配置文件中指定。
 
 ## 技术要点
 参考 Apache Kylin 的启动脚本设计，通过 shell 脚本实现。
